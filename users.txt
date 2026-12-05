@@ -1,0 +1,4 @@
+# One user per line:  name , role , password
+# role = admin or editor.  Leave the password empty and one is made for you.
+# Lines starting with # are ignored. Edit this file, then double-click CREATE_USERS.command
+editor , admin ,

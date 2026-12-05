@@ -1,0 +1,5 @@
+{
+  "_help": "Change \"name\" to the new product name (one word, letters and digits), then run:  python3 APPLY_BRAND.py   Replace newsedit_core/ui/logo.png with the new logo. Do not edit \"applied\".",
+  "name": "ClipPilot",
+  "applied": "ClipPilot"
+}

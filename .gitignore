@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+/certs/
+/data/
+/models
+/cache/
+/newsedit.web.json
+/LOGIN.txt
+/newsedit.network.json

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News Edit Strong V5</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="brand"><span id="tally" class="tally" title="idle"></span><h1>NEWS EDIT <b>STRONG</b> <small>V5</small></h1></div><div id="who" hidden><span id="whoText"></span> <button id="logout" type="button">Sign out</button></div></header>
+<main>
+  <section id="loginView" hidden>
+    <h2>Sign in</h2>
+    <form id="loginForm">
+      <label>Name or email <input id="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in</button>
+      <p id="loginMsg" class="msg" role="alert"></p>
+    </form>
+  </section>
+  <section id="appView" hidden>
+    <div id="banner" class="banner" hidden></div>
+    <section id="basket" class="panel">
+      <h2>Media</h2>
+      <div class="row">
+        <button type="button" id="bPick" hidden>+ Add clips</button>
+        <button type="button" id="bClear" class="secondary">Clear</button>
+        <span id="bCount" class="dim"></span>
+      </div>
+      <div id="dropzone" tabindex="0">DROP CLIPS HERE &middot; or in Finder press Option+Command+C on the clips, then Command+V here</div>
+      <div class="row">
+        <textarea id="pastebox" rows="1" placeholder="or paste full paths here (one per line) and press Add"></textarea>
+        <button type="button" id="bAdd" class="secondary">Add</button>
+      </div>
+      <div id="bChoices" class="row"></div>
+      <div id="bList"></div>
+      <p id="bMsg" class="msg"></p>
+    </section>
+    <h2>New edit</h2>
+    <form id="jobForm">
+      <label>Clip <select id="clip" required></select></label>
+      <label>Name on air <input id="name" maxlength="80" placeholder="e.g. Flood-pkg"></label>
+      <label>Mode
+        <select id="mode"><option value="keep">Keep these parts</option><option value="cut">Cut these parts</option></select>
+      </label>
+      <label id="destRow" hidden>Goes to
+        <select id="dest"><option value="pcr">PCR: stereo, left and right unmixed</option><option value="mcr">MCR: one mixed mono track</option></select>
+      </label>
+      <label>Sound clip (optional) <select id="sound"><option value="">Use the picture's own sound</option></select></label>
+      <button id="checkSync" type="button" class="secondary" hidden>Check sync with the picture's audio</button>
+      <p id="syncMsg" class="msg"></p>
+      <label>Parts <input id="ranges" required placeholder="00:00:05:00-00:00:20:00, 00:00:30:00-00:00:41:12"></label>
+      <button type="submit">Render and send to playout</button>
+      <p id="jobMsg" class="msg" role="alert"></p>
+    </form>
+    <h2>Automatic cut</h2>
+    <form id="autoForm">
+      <div id="modeTiles" class="tiles">
+        <button type="button" class="tile on" data-mode="auto">AUTO SHOTS<small>adaptive, quality-checked, no repeats</small></button>
+        <button type="button" class="tile" data-mode="block">ONE BLOCK<small>every shot at full length</small></button>
+        <button type="button" class="tile" data-mode="story_order">STORY ORDER<small>shots in sequence, trimmed to fit</small></button>
+        <button type="button" class="tile" data-mode="interview">INTERVIEW<small>multicam, audio-follow / pattern</small></button>
+      </div>
+      <label class="modeselect">Cut mode
+        <select id="amode">
+          <option value="auto">Auto shots: adaptive, quality-checked, no repeats</option>
+          <option value="block">One block: every shot at full length</option>
+          <option value="story_order">Story order: shots in sequence, trimmed to fit</option>
+          <option value="interview">Interview: several cameras, audio-follow or pattern</option>
+        </select>
+      </label>
+      <fieldset id="aclips"><legend>Clips, in the order listed (for an interview the first one is the reference camera)</legend><div id="aclipList"></div></fieldset>
+      <label>Name on air <input id="aname" maxlength="80" placeholder="e.g. Flood-pkg"></label>
+      <label id="adestRow" hidden>Goes to
+        <select id="adest"><option value="pcr">PCR: stereo, left and right unmixed</option><option value="mcr">MCR: one mixed mono track</option></select>
+      </label>
+      <label id="adurRow">Length <input id="adur" placeholder="50 or 1:30"></label>
+      <label id="abufRow" class="inline"><input id="abuf" type="checkbox"> add 10 seconds of buffer</label>
+      <label id="aqualRow">Quality
+        <select id="aqual"><option value="use">Use all shots</option><option value="skip">Skip dark, blown-out or blurred shots when there is enough good material</option></select>
+      </label>
+      <label id="aprotRow">Protect parts (optional; one per line: clip name = IN-OUT)
+        <textarea id="aprot" rows="3" placeholder="Flood = 00:00:10:00-00:00:25:00"></textarea>
+      </label>
+      <div id="aiv" hidden>
+        <label>Wide camera <select id="awide"></select></label>
+        <label>Sound recorder (optional) <select id="arec"></select></label>
+        <label>Pattern (optional; empty = follow the loudest mic) <input id="apat" placeholder="1:6, W:4, 2:5"></label>
+        <label>Wide shot every (seconds; 0 = off) <input id="awideevery" type="number" min="0" max="600" value="20"></label>
+        <label>Wide shot length (seconds) <input id="awidelen" type="number" min="1" max="60" value="4"></label>
+        <label class="inline"><input id="ainsync" type="checkbox"> The cameras started together (skip the audio match)</label>
+        <label class="inline"><input id="aaccept" type="checkbox"> Cut even if the audio of a camera cannot be matched</label>
+        <label class="inline"><input id="awords" type="checkbox" checked> Use speech timing on doubtful cuts (slower; needs the speech model)</label>
+      </div>
+      <label id="arefRow" class="inline"><input id="aref" type="checkbox"> Timeline only: add a muted reference layer of the first clip</label>
+      <div>
+        <button type="submit">Cut, render and send to playout</button>
+        <button type="button" id="aplan" class="secondary">Preview plan</button>
+        <button type="button" id="atimeline" class="secondary">Make timeline for Final Cut Pro</button>
+        <button type="button" id="aqueue" class="secondary">Add to queue</button>
+      </div>
+      <p id="aMsg" class="msg" role="alert"></p>
+    </form>
+    <section id="planBox" class="panel" hidden>
+      <h3>Planned pieces</h3>
+      <div id="strip" role="img" aria-label="Planned pieces, in order"></div>
+      <p id="planMsg" class="dim"></p>
+      <div id="pieceReview" hidden>
+        <p id="pieceDetail" class="dim">Tap a piece to see why it is there.</p>
+        <div class="row">
+          <button type="button" id="pOk" class="secondary">Looks right</button>
+          <button type="button" id="pBad" class="secondary">Wrong</button>
+          <button type="button" id="pRest" class="secondary">Mark all the unflagged pieces right</button>
+        </div>
+        <p id="pMsg" class="dim" role="status"></p>
+      </div>
+      <div id="decide" class="row" hidden>
+        <span id="decideText"></span>
+        <button type="button" id="dUse" class="secondary">USE THEM (mobile footage OK)</button>
+        <button type="button" id="dSkip" class="secondary">SKIP THEM (cut around)</button>
+      </div>
+      <div class="row"><button type="button" id="aplansend" hidden>Send exactly this plan to playout</button></div>
+    </section>
+    <div id="aqueueBox" hidden>
+      <h3>Story queue</h3>
+      <ul id="aqueueList"></ul>
+      <button type="button" id="asendall">Send all</button>
+      <button type="button" id="aclear" class="secondary">Clear</button>
+    </div>
+    <section id="qcBox" hidden>
+      <h2>QC watch</h2>
+      <p id="qcState"></p>
+      <button type="button" id="qcToggle" class="secondary" hidden></button>
+      <div class="row">
+        <label>QC one file now <select id="qcFile"><option value="">(files in the stage folder)</option></select></label>
+        <input id="qcPath" type="text" placeholder="or paste a file path" autocomplete="off" spellcheck="false">
+        <button type="button" id="qcPick" class="secondary" hidden>Choose file</button>
+        <button type="button" id="qcNow">QC one file now</button>
+      </div>
+      <p id="qcMsg"></p>
+      <ul id="qcEvents"></ul>
+    </section>
+    <form id="setForm" hidden>
+      <h2>Settings (admin)</h2>
+      <label>Shortest piece (seconds) <input id="s_min" type="number" min="1" max="30"></label>
+      <label>Longest piece (seconds) <input id="s_max" type="number" min="1" max="60"></label>
+      <label>Buffer (seconds) <input id="s_buf" type="number" min="0" max="300"></label>
+      <label class="inline"><input id="s_q" type="checkbox"> Flag dark, blown-out or blurred shots</label>
+      <label class="inline"><input id="s_d" type="checkbox"> Drop duplicate shots</label>
+      <label>QC length tolerance (seconds) <input id="s_tol" type="number" min="0" max="60"></label>
+      <button type="submit">Save settings</button>
+      <p id="setMsg" class="msg" role="alert"></p>
+    </form>
+    <section id="verdictBox" class="panel" hidden>
+      <h2>Editors' verdicts (admin)</h2>
+      <p class="dim">How often editors accepted what the planner proposed, per mode and confidence band. Editors give verdicts on the plan preview.</p>
+      <table id="verdictTable"><thead><tr><th>Mode</th><th>Confidence</th><th>Right</th><th>Wrong</th><th>Accepted</th></tr></thead><tbody></tbody></table>
+      <p id="verdictMsg" class="dim"></p>
+      <button type="button" id="verdictRefresh" class="secondary">Refresh</button>
+    </section>
+    <section id="review" hidden>
+      <h2>Confirm sync</h2>
+      <p id="reviewStatus"></p>
+      <canvas id="overview" width="1000" height="110" aria-label="Both clips' audio overview"></canvas>
+      <canvas id="detail" width="1000" height="150" aria-label="Both clips' audio, zoomed"></canvas>
+      <p class="legend"><span class="key ref">picture clip's own audio</span> <span class="key tgt">sound clip, moved to its offset</span></p>
+      <div id="candidates" class="row"></div>
+      <div class="row" id="nudges"></div>
+      <div class="row">
+        <label class="inline">Offset <input id="lagMs" type="number" step="0.1"> ms</label>
+        <button type="button" class="secondary" id="zoomOut">Zoom out</button><button type="button" class="secondary" id="zoomIn">Zoom in</button>
+      </div>
+      <label class="inline"><input id="confirm" type="checkbox"> The two waveforms line up</label>
+    </section>
+    <h2>Jobs <label class="inline"><input id="everyone" type="checkbox"> everyone (admin)</label></h2>
+    <table><thead><tr><th>#</th><th>Name</th><th>User</th><th>State</th><th>Progress</th><th>Detail</th><th></th></tr></thead>
+    <tbody id="jobs"></tbody></table>
+    <p id="live" class="msg"></p>
+  </section>
+</main>
+<script src="/waveform.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

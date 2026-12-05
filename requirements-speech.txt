@@ -1,0 +1,2 @@
+# Optional: light local speech timing for doubtful interview cuts. MIT / Apache-2.0 / BSD packages; no API key, no account.
+faster-whisper==1.2.1

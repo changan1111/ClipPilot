@@ -1,0 +1,10 @@
+ClipPilot - start here
+
+  Mac      open the  Mac  folder      -> right-click INSTALL_AND_START.command, Open (first time), then START_LOCAL.command
+  Windows  open the  Windows  folder  -> double-click INSTALL_AND_START.bat (first time), then START_LOCAL.bat
+
+Each folder has the same set: INSTALL_AND_START, START_LOCAL, START_NETWORK_SERVER, MANAGE_USERS, CREATE_USERS, LEARN_DAILY, LEARN_SCAN
+(Mac also has SETUP, UPDATE and MAKE_DOCK_APP; Windows also has STOP_CLIPPILOT.bat) and an install guide (PDF).
+Do not move the launchers out of their folder: they find the program one level up.
+
+Change the product name later: edit brand.json, run  python3 APPLY_BRAND.py   (see V7_5_NOTES.md).

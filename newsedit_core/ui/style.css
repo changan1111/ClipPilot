@@ -1,0 +1,109 @@
+:root { color-scheme: light dark; --bg:#f6f7f9; --fg:#14181f; --card:#fff; --line:#d5d9e0; --accent:#0b5fff; --bad:#b3261e; --ok:#1a7f37; --warn:#9a6700; }
+@media (prefers-color-scheme: dark) { :root { --bg:#12151a; --fg:#e8ebf0; --card:#1b2028; --line:#2e3540; --accent:#6ea0ff; --bad:#ff8a80; --ok:#56d364; --warn:#e3b341; } }
+body { margin:0; font:15px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+header { display:flex; justify-content:space-between; align-items:center; padding:10px 20px; border-bottom:1px solid var(--line); background:var(--card); }
+h1 { font-size:18px; margin:0; } h2 { font-size:16px; margin:24px 0 8px; }
+main { max-width:1000px; margin:0 auto; padding:0 20px 40px; }
+form { display:grid; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; max-width:640px; }
+label { display:grid; gap:4px; font-weight:600; } label.inline { display:inline; font-weight:400; margin-left:12px; }
+textarea { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); }
+fieldset { border:1px solid var(--line); border-radius:6px; max-height:180px; overflow:auto; }
+fieldset label.inline { display:block; margin-left:0; }
+input, select, button { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); }
+button { cursor:pointer; background:var(--accent); color:#fff; border-color:transparent; } button.secondary { background:transparent; color:var(--fg); border-color:var(--line); }
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); }
+th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; } th { font-size:12px; text-transform:uppercase; opacity:.7; }
+.state-done { color:var(--ok); } .state-failed { color:var(--bad); } .state-waiting, .state-cancelled { color:var(--warn); }
+.msg { min-height:1.2em; margin:0; color:var(--bad); } .banner { padding:10px 14px; border:1px solid var(--warn); border-radius:6px; color:var(--warn); }
+canvas { width:100%; max-width:1000px; display:block; background:var(--card); border:1px solid var(--line); border-radius:6px; margin:6px 0; }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; } .legend { font-size:13px; margin:0; }
+.key::before { content:""; display:inline-block; width:12px; height:12px; margin-right:6px; vertical-align:middle; border-radius:2px; }
+.key.ref::before { background:var(--accent); } .key.tgt::before { background:var(--warn); } .key { margin-right:16px; }
+#reviewStatus.low { color:var(--warn); font-weight:600; } #reviewStatus.good { color:var(--ok); font-weight:600; }
+button.picked { outline:2px solid var(--fg); }
+
+/* ---- V4: console look from V3 (amber on cool grey), intake basket, mode tiles, planned-pieces strip ---- */
+:root { --amber:#e28c00; --amber-bg:#fff3df; --amber-ink:#9a5f00; --panel:#fff; --dim:#5b6b7d; }
+@media (prefers-color-scheme: dark) { :root { --amber:#f5a623; --amber-bg:#33270f; --amber-ink:#f5c26b; --panel:#1b2028; --dim:#9aa7b6; } }
+header { background:linear-gradient(180deg, var(--card), var(--bg)); }
+.brand { display:flex; align-items:center; gap:12px; }
+h1 { letter-spacing:.14em; font-weight:700; } h1 b { color:var(--amber); } h1 small { font-size:11px; letter-spacing:.1em; color:var(--dim); margin-left:4px; }
+.tally { width:12px; height:12px; border-radius:50%; background:var(--ok); box-shadow:0 0 10px var(--ok); display:inline-block; }
+.tally.busy { background:var(--amber); box-shadow:0 0 10px var(--amber); }
+.dim { color:var(--dim); font-size:13px; margin:4px 0; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:4px 16px 14px; max-width:640px; margin-top:16px; }
+.panel h2 { margin-top:12px; }
+button.secondary:hover { border-color:var(--amber); }
+#dropzone { border:2px dashed var(--line); border-radius:8px; padding:16px; text-align:center; font-size:12px; color:var(--dim); margin:8px 0; transition:all .15s; }
+#dropzone.hot { border-color:var(--amber); color:var(--amber-ink); background:var(--amber-bg); }
+#pastebox { flex:1; min-width:200px; font:12px ui-monospace, Menlo, monospace; }
+#bList .bclip { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; border-bottom:1px solid var(--line); font-size:13px; }
+#bList .bclip small { display:block; color:var(--dim); font-size:11px; }
+#bList .keepin { width:110px; font-size:12px; padding:4px 6px; }
+#bList .xbtn { padding:2px 8px; background:transparent; color:var(--bad); border-color:var(--line); }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; }
+.tile { background:var(--bg); color:var(--fg); border:1px solid var(--line); text-align:center; font-weight:700; font-size:13px; padding:10px; }
+.tile small { display:block; font-weight:400; font-size:11px; color:var(--dim); margin-top:2px; }
+.tile.on { border-color:var(--amber); background:var(--amber-bg); color:var(--amber-ink); }
+.tile.on small { color:var(--amber-ink); }
+.modeselect { display:none; }
+#strip { display:flex; height:44px; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--bg); }
+#strip .seg { border-right:1px solid var(--card); display:flex; align-items:center; justify-content:center; font:10px ui-monospace, Menlo, monospace; color:#101418; min-width:3px; cursor:pointer; position:relative; }
+#strip .seg.flag { box-shadow:inset 0 0 0 3px #ff4d4d; }
+#strip .seg.sel { outline:2px solid #fff; outline-offset:-2px; }
+#strip .seg.ok::after, #strip .seg.bad::after { position:absolute; top:1px; right:2px; font:bold 11px sans-serif; }
+#strip .seg.ok::after { content:"\2713"; }
+#strip .seg.bad::after { content:"\2717"; color:#b00020; }
+button#aplansend { background:var(--amber); color:#241800; font-weight:700; }
+
+/* ---- V6.1: ClipPilot logo (direct PNG file served at /logo.png); header and sign-in keep the logo's own cream background ---- */
+:root { --logo-bg:#FEFAEE; }
+header { background:var(--logo-bg); border-bottom:1px solid #e6dcc0; color:#14181f; }
+header .brand { gap:10px; }
+header h1 { line-height:0; letter-spacing:0; }
+header img.logo { height:56px; width:auto; display:block; }
+header #who { color:#14181f; font-size:13px; }
+#loginView { text-align:center; }
+@media (max-width:520px) { header img.logo { height:42px; } }
+
+/* ---- V6.2: workflow tracker, recommended-settings button, tidy forms ---- */
+[hidden] { display:none !important; }
+.panel.flow { max-width:none; position:sticky; top:0; z-index:5; margin-top:12px; padding-bottom:10px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+.panel.flow h2 { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.panel.flow h2 button { margin-left:auto; padding:3px 10px; font-size:12px; font-weight:400; }
+#flowList { list-style:none; margin:6px 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+#flowList li { padding:4px 10px; border:1px solid var(--line); border-radius:999px; font-size:12px; color:var(--dim); background:var(--bg); }
+#flowList li.done { background:var(--ok); border-color:var(--ok); color:#fff; font-weight:600; }
+#flowList li.next { border-color:var(--amber); background:var(--amber-bg); color:var(--amber-ink); font-weight:700; }
+#flowList li.failed { background:var(--bad); border-color:var(--bad); color:#fff; font-weight:600; }
+@media (prefers-color-scheme: dark) { #flowList li.done, #flowList li.failed { color:#06210e; } }
+.flowNext { margin:4px 0 0; font-weight:600; } .flowNext.bad { color:var(--bad); }
+.recrow { display:grid; gap:4px; }
+button.rec { background:var(--amber); color:#241800; font-weight:700; padding:12px; font-size:15px; }
+details.adv, details.manual { border:1px solid var(--line); border-radius:6px; padding:8px 12px; background:var(--bg); }
+details.adv > summary, details.manual > summary { cursor:pointer; font-weight:600; color:var(--dim); }
+details.adv[open] > summary { margin-bottom:8px; }
+details.adv { display:block; } details.adv > label { margin:8px 0; }
+details.manual { max-width:640px; margin-top:24px; }
+details.manual form { margin-top:10px; }
+.howto { margin:0; }
+
+/* ---- ClipPilot 7.5: dark theme taken from the logo's own background, colourful accents ---- */
+:root{color-scheme:dark;--bg:#10161f;--fg:#f2f5fa;--card:rgba(27,36,49,.9);--panel:rgba(27,36,49,.9);--line:rgba(160,185,220,.2);--accent:#35d0ff;--bad:#ff6b6b;--ok:#3ddc97;--warn:#ffd23f;
+  --amber:#ff9a3c;--amber-bg:rgba(255,154,60,.16);--amber-ink:#ffc48a;--dim:#9fb0c6;--logo-bg:transparent}
+@media (prefers-color-scheme:dark){:root{--bg:#10161f;--fg:#f2f5fa;--card:rgba(27,36,49,.9);--panel:rgba(27,36,49,.9);--line:rgba(160,185,220,.2);--accent:#35d0ff;--bad:#ff6b6b;--ok:#3ddc97;--warn:#ffd23f;--amber:#ff9a3c;--amber-bg:rgba(255,154,60,.16);--amber-ink:#ffc48a;--dim:#9fb0c6}}
+body{background:radial-gradient(1200px 700px at 50% 25%,#232a35,#10161f 60%,#0a0e14) fixed;min-height:100vh}
+header{background:linear-gradient(90deg,rgba(53,208,255,.12),rgba(167,123,255,.12),rgba(255,95,162,.12),rgba(255,154,60,.12));border-bottom:1px solid var(--line);color:var(--fg)}
+header img.logo{height:84px}header #who{color:var(--fg)}
+header a.simplelink,header a.settingslink{color:var(--cyan);font-weight:700;text-decoration:none;margin-left:14px}
+main{max-width:1180px}
+.panel,form{backdrop-filter:blur(6px);border-top:3px solid var(--cyan);max-width:none}
+.panel:nth-of-type(2n){border-top-color:var(--purple)}.panel:nth-of-type(3n){border-top-color:var(--pink)}.panel:nth-of-type(4n){border-top-color:var(--orange,#ff9a3c)}
+h2{background:linear-gradient(90deg,#35d0ff,#a77bff,#ff5fa2);-webkit-background-clip:text;background-clip:text;color:transparent}
+input,select,textarea{background:rgba(0,0,0,.32);color:var(--fg)}
+button{background:linear-gradient(90deg,#35d0ff,#5b8cff);color:#06121a;font-weight:700}
+button.secondary{background:rgba(255,255,255,.05);color:var(--fg)}
+button#aplansend{background:linear-gradient(90deg,#ff9a3c,#ff5fa2);color:#1c0a10}
+.tile.on{background:var(--amber);color:#1c0a10;border-color:transparent}.tile.on small{color:#1c0a10}
+#flowList li.done{background:linear-gradient(90deg,var(--ok),#35d0ff);color:#06140d}
+#flowList li.next{border-color:#ff5fa2;background:rgba(255,95,162,.2);color:#fff}

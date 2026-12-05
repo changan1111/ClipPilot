@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipPilot</title>
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="stylesheet" href="/simple.css">
+</head>
+<body>
+<header><img class="logo" src="/logo.png" alt="ClipPilot" width="1060" height="480"><div id="who" hidden><span id="whoText"></span> <button id="logout" type="button" class="link">Sign out</button></div></header>
+<main>
+  <section id="loginView" class="card" hidden>
+    <h2>Sign in</h2>
+    <form id="loginForm">
+      <label>Name <input id="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="big">Sign in</button>
+      <p id="loginMsg" class="msg" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="appView" hidden>
+    <ol id="flow" class="flow" aria-label="Progress">
+      <li><span class="dot">1</span><span class="lbl">Clips added</span></li>
+      <li><span class="dot">2</span><span class="lbl">Edit planned</span></li>
+      <li><span class="dot">3</span><span class="lbl">Approved</span></li>
+      <li><span class="dot">4</span><span class="lbl">Cutting</span></li>
+      <li><span class="dot">5</span><span class="lbl">Ready</span></li>
+    </ol>
+    <p id="flowHint" class="flowHint"></p>
+    <div id="drop" tabindex="0">
+      <div class="dropTitle">Drop your clips here</div>
+      <div class="dim">ClipPilot picks the best way to cut them and shows you the edit.</div>
+      <div class="row center">
+        <button type="button" id="pickBtn" class="secondary" hidden>Choose files</button>
+        <button type="button" id="folderBtn" class="secondary">Pick from the media folder</button>
+      </div>
+    </div>
+    <div id="folderBox" class="card" hidden><div id="folderList"></div><p id="folderMsg" class="dim"></p></div>
+    <div id="clips"></div>
+    <p id="addMsg" class="msg"></p>
+    <details id="foldersBox" class="more"><summary>Folders ClipPilot can use for clips</summary>
+      <p class="dim">ClipPilot only finds clips inside these folders. If your clip is somewhere else, add its folder here, then drop the clip again.</p>
+      <ul id="rootList" class="dim"></ul>
+      <div id="rootAddRow" class="row" hidden><input id="rootPath" placeholder="Folder on the server computer, for example D:\Footage" spellcheck="false"><button type="button" id="rootAdd" class="secondary">Add folder</button></div>
+      <p id="rootMsg" class="msg"></p>
+    </details>
+    <details id="pathBox" class="more"><summary>Add by file path</summary>
+      <div class="row"><textarea id="pastebox" rows="2" placeholder="Paste full paths, one per line"></textarea><button type="button" id="pathAdd" class="secondary">Add</button></div>
+    </details>
+
+    <section id="controls" class="card" hidden>
+      <div class="grid">
+        <label>Length <span class="dim">(seconds, or 1:30)</span><input id="dur" inputmode="text" placeholder="60"></label>
+        <div class="field"><span class="lab">Style</span>
+          <div id="presets" class="seg3">
+            <button type="button" data-p="breaking">Breaking<small>30 s</small></button>
+            <button type="button" data-p="package" class="on">Package<small>60 s</small></button>
+            <button type="button" data-p="feature">Feature<small>120 s</small></button>
+          </div>
+        </div>
+        <div class="field typeField"><span class="lab">Edit type</span>
+          <div id="typeChips" class="seg3 seg4">
+            <button type="button" data-t="auto">Auto Shots</button>
+            <button type="button" data-t="interview">Interview</button>
+            <button type="button" data-t="block">One Block</button>
+            <button type="button" data-t="story_order">Story Order</button>
+          </div>
+          <select id="type" hidden><option value="">Automatic</option><option value="auto">Auto Shots</option><option value="interview">Interview</option><option value="block">One Block</option><option value="story_order">Story Order</option></select>
+        </div>
+        <div id="wideRow" class="roles" hidden><span class="lab">Who is on each camera</span><div id="roles"></div>
+          <p class="dim">Wide shows everybody. Anchor is the host: its reaction shots cover long answers. Speaker is anyone else. A show with no wide camera is fine.</p></div>
+      </div>
+      <p id="typeNote" class="note" hidden></p>
+      <details id="more" class="more"><summary>More options</summary>
+        <div class="grid">
+          <label>Name on air <input id="name" maxlength="80" placeholder="from the first clip"></label>
+          <label>Result
+            <select id="output"><option value="timeline">Final Cut Pro timeline</option><option value="render">Rendered video to playout</option></select>
+          </label>
+          <label id="destRow" hidden>Goes to <select id="dest"><option value="pcr">PCR: stereo</option><option value="mcr">MCR: mono mix</option></select></label>
+          <label id="tightRow" hidden>Tighten pauses
+            <select id="tighten"><option value="off">Off</option><option value="gentle">Gentle</option><option value="standard">Standard</option><option value="tight">Tight</option></select>
+          </label>
+        </div>
+        <label id="fillRow" class="inline" hidden><input id="fillers" type="checkbox"> Remove filler words such as um and uh</label>
+        <label id="syncRow" class="inline" hidden><input id="insync" type="checkbox"> The cameras started together</label>
+      </details>
+    </section>
+
+    <details id="audioBox" class="card" hidden>
+      <summary class="boxSum">Voice-over and music (optional)</summary>
+      <p class="dim">Times are seconds on the finished video (5, 0:05 or 1:30). Level is in dB: 0 is as recorded, -20 is much quieter. Music is usually -18 to -24 so it never covers the voice.</p>
+      <div class="track" id="voTrack">
+        <h3>Voice-over</h3>
+        <div class="row"><input id="voFile" placeholder="File name (inside a media folder) or full path" spellcheck="false"><button type="button" id="voFind" class="secondary">Find</button><button type="button" id="voClear" class="link" hidden>remove</button></div>
+        <p id="voName" class="dim"></p>
+        <div class="grid4">
+          <label>Start at<input id="voStart" placeholder="0:00" inputmode="text"></label>
+          <label>End at<input id="voEnd" placeholder="end of file" inputmode="text"></label>
+          <label>Level (dB)<input id="voDb" placeholder="0" inputmode="decimal"></label>
+          <label>Fade (s)<input id="voFade" placeholder="0.1" inputmode="decimal"></label>
+        </div>
+      </div>
+      <div class="track" id="bgmTrack">
+        <h3>Music</h3>
+        <div class="row"><input id="bgmFile" placeholder="File name (inside a media folder) or full path" spellcheck="false"><button type="button" id="bgmFind" class="secondary">Find</button><button type="button" id="bgmClear" class="link" hidden>remove</button></div>
+        <p id="bgmName" class="dim"></p>
+        <div class="grid4">
+          <label>Start at<input id="bgmStart" placeholder="0:00" inputmode="text"></label>
+          <label>End at<input id="bgmEnd" placeholder="end of file" inputmode="text"></label>
+          <label>Level (dB)<input id="bgmDb" placeholder="-20" inputmode="decimal"></label>
+          <label>Fade (s)<input id="bgmFade" placeholder="2" inputmode="decimal"></label>
+        </div>
+      </div>
+      <details class="more"><summary>More audio options</summary>
+        <div class="grid4">
+          <label>Voice-over starts from (in its file)<input id="voFrom" placeholder="0:00"></label>
+          <label>Music starts from (in its file)<input id="bgmFrom" placeholder="0:00"></label>
+          <label>Clips' own sound under the voice (dB)<input id="natDb" placeholder="-12" inputmode="decimal"></label>
+          <label>Extra music dip under the voice (dB)<input id="duckDb" placeholder="0" inputmode="decimal"></label>
+        </div>
+      </details>
+      <p id="mixMsg" class="msg"></p>
+    </details>
+
+    <p id="status" class="status" role="status"></p>
+
+    <section id="planCard" class="card" hidden>
+      <div id="strip" role="img" aria-label="The planned edit, piece by piece"></div>
+      <p id="planLine" class="planLine"></p>
+      <p id="pieceLine" class="dim">Tap a piece to see why it is there.</p>
+      <ul id="warn" class="dim" hidden></ul>
+      <p id="flagLine" class="note" hidden><span id="flagText"></span> <button type="button" id="flagBtn" class="link"></button></p>
+      <details id="clean" hidden><summary id="cleanSum"></summary><div id="cleanList"></div><button type="button" id="cleanApply" class="secondary" hidden>Update the plan</button></details>
+      <button type="button" id="approve" class="big" disabled>Approve and send</button>
+    </section>
+
+    <section id="sentCard" class="card" hidden>
+      <div id="sentLine" class="sentLine"></div>
+      <div id="sentActions" class="row"></div>
+      <ul id="sentWarn" class="dim" hidden></ul>
+      <button type="button" id="again" class="secondary">Start a new story</button>
+    </section>
+  </section>
+</main>
+<footer><a href="/settings">Settings guide</a><a href="/advanced">Advanced screen</a></footer>
+<script src="/simple.js"></script>
+</body>
+</html>

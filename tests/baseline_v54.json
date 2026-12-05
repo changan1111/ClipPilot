@@ -1,0 +1,2091 @@
+{
+ "01 multiple angles of one subject": {
+  "auto_v54_seed1": {
+   "left_out": [],
+   "mode": "SHOTS",
+   "segments": [
+    [
+     "cam_c",
+     305,
+     380
+    ],
+    [
+     "cam_b",
+     305,
+     380
+    ],
+    [
+     "cam_c",
+     5,
+     80
+    ],
+    [
+     "cam_a",
+     5,
+     80
+    ],
+    [
+     "cam_a",
+     305,
+     380
+    ],
+    [
+     "cam_b",
+     5,
+     130
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 6,
+    "usable_seconds": 64.8,
+    "used_bad": false
+   }
+  },
+  "auto_v54_seed7": {
+   "left_out": [],
+   "mode": "SHOTS",
+   "segments": [
+    [
+     "cam_a",
+     305,
+     380
+    ],
+    [
+     "cam_b",
+     5,
+     105
+    ],
+    [
+     "cam_b",
+     305,
+     380
+    ],
+    [
+     "cam_c",
+     305,
+     380
+    ],
+    [
+     "cam_c",
+     5,
+     105
+    ],
+    [
+     "cam_a",
+     5,
+     80
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 6,
+    "usable_seconds": 64.8,
+    "used_bad": false
+   }
+  },
+  "one_block": {
+   "left_out": [],
+   "mode": "SPLIT",
+   "segments": [
+    [
+     "cam_a",
+     0,
+     300
+    ],
+    [
+     "cam_a",
+     300,
+     550
+    ],
+    [
+     "cam_b",
+     0,
+     300
+    ],
+    [
+     "cam_b",
+     300,
+     550
+    ],
+    [
+     "cam_c",
+     0,
+     300
+    ],
+    [
+     "cam_c",
+     300,
+     550
+    ]
+   ],
+   "stats": {
+    "shots": 6
+   }
+  },
+  "story_order": {
+   "left_out": [],
+   "mode": "ORDER",
+   "segments": [
+    [
+     "cam_a",
+     4,
+     79
+    ],
+    [
+     "cam_a",
+     304,
+     379
+    ],
+    [
+     "cam_b",
+     4,
+     79
+    ],
+    [
+     "cam_b",
+     304,
+     379
+    ],
+    [
+     "cam_c",
+     4,
+     79
+    ],
+    [
+     "cam_c",
+     304,
+     429
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 6,
+    "used_bad": false
+   }
+  }
+ },
+ "02 near-duplicate shots": {
+  "auto_v54_seed1": {
+   "left_out": [
+    {
+     "from_s": 8.0,
+     "source": "a",
+     "to_s": 16.0,
+     "why": "looks like an earlier shot"
+    },
+    {
+     "from_s": 24.0,
+     "source": "a",
+     "to_s": 32.0,
+     "why": "looks like an earlier shot"
+    }
+   ],
+   "mode": "LONG",
+   "segments": [
+    [
+     "a",
+     1005,
+     1080
+    ],
+    [
+     "a",
+     5,
+     105
+    ],
+    [
+     "a",
+     805,
+     880
+    ],
+    [
+     "a",
+     405,
+     505
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 2,
+    "shots": 4,
+    "usable_seconds": 31.2,
+    "used_bad": false
+   }
+  },
+  "auto_v54_seed7": {
+   "left_out": [
+    {
+     "from_s": 8.0,
+     "source": "a",
+     "to_s": 16.0,
+     "why": "looks like an earlier shot"
+    },
+    {
+     "from_s": 24.0,
+     "source": "a",
+     "to_s": 32.0,
+     "why": "looks like an earlier shot"
+    }
+   ],
+   "mode": "LONG",
+   "segments": [
+    [
+     "a",
+     1005,
+     1080
+    ],
+    [
+     "a",
+     405,
+     505
+    ],
+    [
+     "a",
+     5,
+     105
+    ],
+    [
+     "a",
+     805,
+     880
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 2,
+    "shots": 4,
+    "usable_seconds": 31.2,
+    "used_bad": false
+   }
+  },
+  "one_block": {
+   "left_out": [],
+   "mode": "SPLIT",
+   "segments": [
+    [
+     "a",
+     0,
+     200
+    ],
+    [
+     "a",
+     200,
+     400
+    ],
+    [
+     "a",
+     400,
+     600
+    ],
+    [
+     "a",
+     600,
+     800
+    ],
+    [
+     "a",
+     800,
+     1000
+    ],
+    [
+     "a",
+     1000,
+     1200
+    ]
+   ],
+   "stats": {
+    "shots": 6
+   }
+  },
+  "story_order": {
+   "left_out": [
+    {
+     "from_s": 40.0,
+     "source": "a",
+     "to_s": 48.0,
+     "why": "no room left in the length asked"
+    }
+   ],
+   "mode": "ORDER",
+   "segments": [
+    [
+     "a",
+     4,
+     79
+    ],
+    [
+     "a",
+     204,
+     279
+    ],
+    [
+     "a",
+     404,
+     479
+    ],
+    [
+     "a",
+     604,
+     679
+    ],
+    [
+     "a",
+     1004,
+     1079
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 5,
+    "used_bad": false
+   }
+  }
+ },
+ "03 blurred and poorly exposed (quality use)": {
+  "auto_v54_seed1": {
+   "left_out": [],
+   "mode": "SHOTS",
+   "segments": [
+    [
+     "a",
+     405,
+     505
+    ],
+    [
+     "a",
+     605,
+     705
+    ],
+    [
+     "a",
+     1205,
+     1305
+    ],
+    [
+     "a",
+     5,
+     80
+    ],
+    [
+     "a",
+     1405,
+     1530
+    ]
+   ],
+   "stats": {
+    "bad": 3,
+    "dup": 0,
+    "shots": 5,
+    "usable_seconds": 62.4,
+    "used_bad": true
+   }
+  },
+  "auto_v54_seed7": {
+   "left_out": [],
+   "mode": "SHOTS",
+   "segments": [
+    [
+     "a",
+     605,
+     705
+    ],
+    [
+     "a",
+     1005,
+     1080
+    ],
+    [
+     "a",
+     405,
+     480
+    ],
+    [
+     "a",
+     205,
+     305
+    ],
+    [
+     "a",
+     1405,
+     1480
+    ],
+    [
+     "a",
+     805,
+     880
+    ]
+   ],
+   "stats": {
+    "bad": 3,
+    "dup": 0,
+    "shots": 6,
+    "usable_seconds": 62.4,
+    "used_bad": true
+   }
+  },
+  "one_block": {
+   "left_out": [],
+   "mode": "SPLIT",
+   "segments": [
+    [
+     "a",
+     0,
+     200
+    ],
+    [
+     "a",
+     200,
+     400
+    ],
+    [
+     "a",
+     400,
+     600
+    ],
+    [
+     "a",
+     600,
+     800
+    ],
+    [
+     "a",
+     800,
+     1000
+    ],
+    [
+     "a",
+     1000,
+     1200
+    ],
+    [
+     "a",
+     1200,
+     1400
+    ],
+    [
+     "a",
+     1400,
+     1600
+    ]
+   ],
+   "stats": {
+    "shots": 8
+   }
+  },
+  "story_order": {
+   "left_out": [
+    {
+     "from_s": 56.0,
+     "source": "a",
+     "to_s": 64.0,
+     "why": "no room left in the length asked"
+    }
+   ],
+   "mode": "ORDER",
+   "segments": [
+    [
+     "a",
+     4,
+     79
+    ],
+    [
+     "a",
+     204,
+     279
+    ],
+    [
+     "a",
+     404,
+     479
+    ],
+    [
+     "a",
+     604,
+     679
+    ],
+    [
+     "a",
+     804,
+     879
+    ],
+    [
+     "a",
+     1004,
+     1079
+    ],
+    [
+     "a",
+     1404,
+     1479
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 7,
+    "used_bad": false
+   }
+  }
+ },
+ "03b blurred and poorly exposed (quality skip)": {
+  "auto_v54_seed1": {
+   "left_out": [
+    {
+     "from_s": 8.0,
+     "source": "a",
+     "to_s": 16.0,
+     "why": "flagged by the picture check (dark, blown out or blurred); there was enough good material without it"
+    },
+    {
+     "from_s": 16.0,
+     "source": "a",
+     "to_s": 24.0,
+     "why": "flagged by the picture check (dark, blown out or blurred); there was enough good material without it"
+    },
+    {
+     "from_s": 24.0,
+     "source": "a",
+     "to_s": 32.0,
+     "why": "flagged by the picture check (dark, blown out or blurred); there was enough good material without it"
+    }
+   ],
+   "mode": "LONG",
+   "segments": [
+    [
+     "a",
+     1005,
+     1105
+    ],
+    [
+     "a",
+     1205,
+     1305
+    ],
+    [
+     "a",
+     1405,
+     1505
+    ],
+    [
+     "a",
+     5,
+     105
+    ],
+    [
+     "a",
+     805,
+     905
+    ]
+   ],
+   "stats": {
+    "bad": 3,
+    "dup": 0,
+    "shots": 5,
+    "usable_seconds": 39.0,
+    "used_bad": false
+   }
+  },
+  "auto_v54_seed7": {
+   "left_out": [
+    {
+     "from_s": 8.0,
+     "source": "a",
+     "to_s": 16.0,
+     "why": "flagged by the picture check (dark, blown out or blurred); there was enough good material without it"
+    },
+    {
+     "from_s": 16.0,
+     "source": "a",
+     "to_s": 24.0,
+     "why": "flagged by the picture check (dark, blown out or blurred); there was enough good material without it"
+    },
+    {
+     "from_s": 24.0,
+     "source": "a",
+     "to_s": 32.0,
+     "why": "flagged by the picture check (dark, blown out or blurred); there was enough good material without it"
+    }
+   ],
+   "mode": "LONG",
+   "segments": [
+    [
+     "a",
+     1405,
+     1505
+    ],
+    [
+     "a",
+     5,
+     105
+    ],
+    [
+     "a",
+     1205,
+     1305
+    ],
+    [
+     "a",
+     805,
+     905
+    ],
+    [
+     "a",
+     1005,
+     1105
+    ]
+   ],
+   "stats": {
+    "bad": 3,
+    "dup": 0,
+    "shots": 5,
+    "usable_seconds": 39.0,
+    "used_bad": false
+   }
+  },
+  "one_block": {
+   "left_out": [],
+   "mode": "SPLIT",
+   "segments": [
+    [
+     "a",
+     0,
+     200
+    ],
+    [
+     "a",
+     200,
+     400
+    ],
+    [
+     "a",
+     400,
+     600
+    ],
+    [
+     "a",
+     600,
+     800
+    ],
+    [
+     "a",
+     800,
+     1000
+    ],
+    [
+     "a",
+     1000,
+     1200
+    ],
+    [
+     "a",
+     1200,
+     1400
+    ],
+    [
+     "a",
+     1400,
+     1600
+    ]
+   ],
+   "stats": {
+    "shots": 8
+   }
+  },
+  "story_order": {
+   "left_out": [
+    {
+     "from_s": 56.0,
+     "source": "a",
+     "to_s": 64.0,
+     "why": "no room left in the length asked"
+    }
+   ],
+   "mode": "ORDER",
+   "segments": [
+    [
+     "a",
+     4,
+     79
+    ],
+    [
+     "a",
+     204,
+     279
+    ],
+    [
+     "a",
+     404,
+     479
+    ],
+    [
+     "a",
+     604,
+     679
+    ],
+    [
+     "a",
+     804,
+     879
+    ],
+    [
+     "a",
+     1004,
+     1079
+    ],
+    [
+     "a",
+     1404,
+     1479
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 7,
+    "used_bad": false
+   }
+  }
+ },
+ "04 several locations": {
+  "auto_v54_seed1": {
+   "left_out": [],
+   "mode": "SHOTS",
+   "segments": [
+    [
+     "harbour",
+     255,
+     330
+    ],
+    [
+     "street",
+     5,
+     105
+    ],
+    [
+     "street",
+     255,
+     355
+    ],
+    [
+     "office",
+     255,
+     330
+    ],
+    [
+     "market",
+     5,
+     105
+    ],
+    [
+     "harbour",
+     5,
+     80
+    ],
+    [
+     "office",
+     5,
+     80
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 7,
+    "usable_seconds": 78.4,
+    "used_bad": false
+   }
+  },
+  "auto_v54_seed7": {
+   "left_out": [],
+   "mode": "SHOTS",
+   "segments": [
+    [
+     "harbour",
+     255,
+     355
+    ],
+    [
+     "market",
+     5,
+     80
+    ],
+    [
+     "office",
+     255,
+     355
+    ],
+    [
+     "street",
+     255,
+     330
+    ],
+    [
+     "market",
+     255,
+     330
+    ],
+    [
+     "street",
+     5,
+     80
+    ],
+    [
+     "office",
+     5,
+     105
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 7,
+    "usable_seconds": 78.4,
+    "used_bad": false
+   }
+  },
+  "one_block": {
+   "left_out": [],
+   "mode": "SPLIT",
+   "segments": [
+    [
+     "harbour",
+     0,
+     250
+    ],
+    [
+     "harbour",
+     250,
+     500
+    ],
+    [
+     "market",
+     0,
+     250
+    ],
+    [
+     "market",
+     250,
+     500
+    ],
+    [
+     "office",
+     0,
+     250
+    ],
+    [
+     "office",
+     250,
+     500
+    ],
+    [
+     "street",
+     0,
+     250
+    ],
+    [
+     "street",
+     250,
+     500
+    ]
+   ],
+   "stats": {
+    "shots": 8
+   }
+  },
+  "story_order": {
+   "left_out": [],
+   "mode": "ORDER",
+   "segments": [
+    [
+     "harbour",
+     4,
+     79
+    ],
+    [
+     "harbour",
+     254,
+     329
+    ],
+    [
+     "market",
+     4,
+     79
+    ],
+    [
+     "market",
+     254,
+     329
+    ],
+    [
+     "office",
+     4,
+     79
+    ],
+    [
+     "office",
+     254,
+     329
+    ],
+    [
+     "street",
+     4,
+     79
+    ],
+    [
+     "street",
+     254,
+     329
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 8,
+    "used_bad": false
+   }
+  }
+ },
+ "05 long static shots": {
+  "auto_v54_seed1": {
+   "left_out": [],
+   "mode": "SHOTS",
+   "segments": [
+    [
+     "a",
+     755,
+     830
+    ],
+    [
+     "a",
+     1505,
+     1605
+    ],
+    [
+     "a",
+     1730,
+     1805
+    ],
+    [
+     "a",
+     5,
+     80
+    ],
+    [
+     "a",
+     830,
+     905
+    ],
+    [
+     "a",
+     1605,
+     1705
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 6,
+    "usable_seconds": 77.2,
+    "used_bad": false
+   }
+  },
+  "auto_v54_seed7": {
+   "left_out": [],
+   "mode": "SHOTS",
+   "segments": [
+    [
+     "a",
+     755,
+     830
+    ],
+    [
+     "a",
+     1505,
+     1580
+    ],
+    [
+     "a",
+     5,
+     105
+    ],
+    [
+     "a",
+     1730,
+     1805
+    ],
+    [
+     "a",
+     830,
+     905
+    ],
+    [
+     "a",
+     1580,
+     1680
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 6,
+    "usable_seconds": 77.2,
+    "used_bad": false
+   }
+  },
+  "one_block": {
+   "left_out": [],
+   "mode": "SPLIT",
+   "segments": [
+    [
+     "a",
+     0,
+     750
+    ],
+    [
+     "a",
+     750,
+     1500
+    ],
+    [
+     "a",
+     1500,
+     1725
+    ],
+    [
+     "a",
+     1725,
+     1950
+    ]
+   ],
+   "stats": {
+    "shots": 4
+   }
+  },
+  "story_order": {
+   "left_out": [],
+   "mode": "ORDER",
+   "segments": [
+    [
+     "a",
+     4,
+     179
+    ],
+    [
+     "a",
+     754,
+     929
+    ],
+    [
+     "a",
+     1504,
+     1579
+    ],
+    [
+     "a",
+     1729,
+     1804
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 4,
+    "used_bad": false
+   }
+  }
+ },
+ "06 short action shots": {
+  "auto_v54_seed1": {
+   "left_out": [],
+   "mode": "LONG",
+   "segments": [
+    [
+     "a",
+     705,
+     780
+    ],
+    [
+     "a",
+     1105,
+     1180
+    ],
+    [
+     "a",
+     5,
+     80
+    ],
+    [
+     "a",
+     805,
+     880
+    ],
+    [
+     "a",
+     505,
+     580
+    ],
+    [
+     "a",
+     605,
+     680
+    ],
+    [
+     "a",
+     305,
+     380
+    ],
+    [
+     "a",
+     1005,
+     1080
+    ],
+    [
+     "a",
+     405,
+     480
+    ],
+    [
+     "a",
+     105,
+     180
+    ],
+    [
+     "a",
+     905,
+     980
+    ],
+    [
+     "a",
+     205,
+     280
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 12,
+    "usable_seconds": 45.6,
+    "used_bad": false
+   }
+  },
+  "auto_v54_seed7": {
+   "left_out": [],
+   "mode": "LONG",
+   "segments": [
+    [
+     "a",
+     705,
+     780
+    ],
+    [
+     "a",
+     1105,
+     1180
+    ],
+    [
+     "a",
+     305,
+     380
+    ],
+    [
+     "a",
+     1005,
+     1080
+    ],
+    [
+     "a",
+     805,
+     880
+    ],
+    [
+     "a",
+     405,
+     480
+    ],
+    [
+     "a",
+     905,
+     980
+    ],
+    [
+     "a",
+     105,
+     180
+    ],
+    [
+     "a",
+     5,
+     80
+    ],
+    [
+     "a",
+     605,
+     680
+    ],
+    [
+     "a",
+     205,
+     280
+    ],
+    [
+     "a",
+     505,
+     580
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 12,
+    "usable_seconds": 45.6,
+    "used_bad": false
+   }
+  },
+  "one_block": {
+   "left_out": [],
+   "mode": "SPLIT",
+   "segments": [
+    [
+     "a",
+     0,
+     100
+    ],
+    [
+     "a",
+     100,
+     200
+    ],
+    [
+     "a",
+     200,
+     300
+    ],
+    [
+     "a",
+     300,
+     400
+    ],
+    [
+     "a",
+     400,
+     500
+    ],
+    [
+     "a",
+     500,
+     600
+    ],
+    [
+     "a",
+     600,
+     700
+    ],
+    [
+     "a",
+     700,
+     800
+    ],
+    [
+     "a",
+     800,
+     900
+    ],
+    [
+     "a",
+     900,
+     1000
+    ],
+    [
+     "a",
+     1000,
+     1100
+    ],
+    [
+     "a",
+     1100,
+     1200
+    ]
+   ],
+   "stats": {
+    "shots": 12
+   }
+  },
+  "story_order": {
+   "left_out": [
+    {
+     "from_s": 28.0,
+     "source": "a",
+     "to_s": 32.0,
+     "why": "no room left in the length asked"
+    },
+    {
+     "from_s": 32.0,
+     "source": "a",
+     "to_s": 36.0,
+     "why": "no room left in the length asked"
+    },
+    {
+     "from_s": 36.0,
+     "source": "a",
+     "to_s": 40.0,
+     "why": "no room left in the length asked"
+    },
+    {
+     "from_s": 40.0,
+     "source": "a",
+     "to_s": 44.0,
+     "why": "no room left in the length asked"
+    },
+    {
+     "from_s": 44.0,
+     "source": "a",
+     "to_s": 48.0,
+     "why": "no room left in the length asked"
+    }
+   ],
+   "mode": "ORDER",
+   "segments": [
+    [
+     "a",
+     4,
+     79
+    ],
+    [
+     "a",
+     104,
+     179
+    ],
+    [
+     "a",
+     204,
+     279
+    ],
+    [
+     "a",
+     304,
+     379
+    ],
+    [
+     "a",
+     404,
+     479
+    ],
+    [
+     "a",
+     504,
+     579
+    ],
+    [
+     "a",
+     1104,
+     1179
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 7,
+    "used_bad": false
+   }
+  }
+ },
+ "07 important footage, lower quality (protected)": {
+  "auto_v54_seed1": {
+   "left_out": [
+    {
+     "from_s": 8.0,
+     "source": "a",
+     "to_s": 16.0,
+     "why": "flagged by the picture check (dark, blown out or blurred); there was enough good material without it"
+    }
+   ],
+   "mode": "SHOTS",
+   "segments": [
+    [
+     "a",
+     200,
+     400
+    ],
+    [
+     "a",
+     1005,
+     1080
+    ],
+    [
+     "a",
+     405,
+     505
+    ],
+    [
+     "a",
+     605,
+     730
+    ]
+   ],
+   "stats": {
+    "bad": 1,
+    "dup": 0,
+    "shots": 3,
+    "usable_seconds": 46.8,
+    "used_bad": false
+   }
+  },
+  "auto_v54_seed7": {
+   "left_out": [
+    {
+     "from_s": 8.0,
+     "source": "a",
+     "to_s": 16.0,
+     "why": "flagged by the picture check (dark, blown out or blurred); there was enough good material without it"
+    }
+   ],
+   "mode": "SHOTS",
+   "segments": [
+    [
+     "a",
+     200,
+     400
+    ],
+    [
+     "a",
+     605,
+     680
+    ],
+    [
+     "a",
+     1205,
+     1280
+    ],
+    [
+     "a",
+     1005,
+     1080
+    ],
+    [
+     "a",
+     405,
+     480
+    ]
+   ],
+   "stats": {
+    "bad": 1,
+    "dup": 0,
+    "shots": 4,
+    "usable_seconds": 46.8,
+    "used_bad": false
+   }
+  },
+  "one_block": {
+   "left_out": [],
+   "mode": "SPLIT",
+   "segments": [
+    [
+     "a",
+     0,
+     200
+    ],
+    [
+     "a",
+     200,
+     400
+    ],
+    [
+     "a",
+     400,
+     600
+    ],
+    [
+     "a",
+     600,
+     800
+    ],
+    [
+     "a",
+     800,
+     1000
+    ],
+    [
+     "a",
+     1000,
+     1200
+    ],
+    [
+     "a",
+     1200,
+     1400
+    ]
+   ],
+   "stats": {
+    "shots": 7
+   }
+  },
+  "story_order": {
+   "left_out": [
+    {
+     "from_s": 40.0,
+     "source": "a",
+     "to_s": 48.0,
+     "why": "no room left in the length asked"
+    },
+    {
+     "from_s": 48.0,
+     "source": "a",
+     "to_s": 56.0,
+     "why": "no room left in the length asked"
+    }
+   ],
+   "mode": "ORDER",
+   "segments": [
+    [
+     "a",
+     4,
+     79
+    ],
+    [
+     "a",
+     200,
+     400
+    ],
+    [
+     "a",
+     404,
+     479
+    ],
+    [
+     "a",
+     604,
+     679
+    ],
+    [
+     "a",
+     804,
+     879
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 5,
+    "used_bad": false
+   }
+  }
+ },
+ "08 insufficient footage": {
+  "auto_v54_seed1": {
+   "left_out": [],
+   "mode": "FULL",
+   "segments": [
+    [
+     "a",
+     5,
+     180
+    ],
+    [
+     "a",
+     205,
+     380
+    ],
+    [
+     "a",
+     405,
+     580
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 3,
+    "usable_seconds": 23.4,
+    "used_bad": false
+   }
+  },
+  "auto_v54_seed7": {
+   "left_out": [],
+   "mode": "FULL",
+   "segments": [
+    [
+     "a",
+     5,
+     180
+    ],
+    [
+     "a",
+     205,
+     380
+    ],
+    [
+     "a",
+     405,
+     580
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 3,
+    "usable_seconds": 23.4,
+    "used_bad": false
+   }
+  },
+  "one_block": {
+   "left_out": [],
+   "mode": "SPLIT",
+   "segments": [
+    [
+     "a",
+     0,
+     200
+    ],
+    [
+     "a",
+     200,
+     400
+    ],
+    [
+     "a",
+     400,
+     600
+    ]
+   ],
+   "stats": {
+    "shots": 3
+   }
+  },
+  "story_order": {
+   "left_out": [],
+   "mode": "ORDER",
+   "segments": [
+    [
+     "a",
+     4,
+     404
+    ],
+    [
+     "a",
+     400,
+     600
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 3,
+    "used_bad": false
+   }
+  }
+ },
+ "09 excess footage": {
+  "auto_v54_seed1": {
+   "left_out": [],
+   "mode": "SHOTS",
+   "segments": [
+    [
+     "a",
+     5,
+     80
+    ],
+    [
+     "a",
+     355,
+     455
+    ],
+    [
+     "b",
+     1405,
+     1505
+    ],
+    [
+     "b",
+     355,
+     455
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 4,
+    "usable_seconds": 165.6,
+    "used_bad": false
+   }
+  },
+  "auto_v54_seed7": {
+   "left_out": [],
+   "mode": "SHOTS",
+   "segments": [
+    [
+     "b",
+     5,
+     80
+    ],
+    [
+     "b",
+     1755,
+     1855
+    ],
+    [
+     "a",
+     355,
+     430
+    ],
+    [
+     "b",
+     355,
+     480
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 4,
+    "usable_seconds": 165.6,
+    "used_bad": false
+   }
+  },
+  "one_block": {
+   "left_out": [],
+   "mode": "SPLIT",
+   "segments": [
+    [
+     "a",
+     0,
+     350
+    ],
+    [
+     "a",
+     350,
+     700
+    ],
+    [
+     "a",
+     700,
+     1050
+    ],
+    [
+     "a",
+     1050,
+     1400
+    ],
+    [
+     "a",
+     1400,
+     1750
+    ],
+    [
+     "a",
+     1750,
+     2100
+    ],
+    [
+     "b",
+     0,
+     350
+    ],
+    [
+     "b",
+     350,
+     700
+    ],
+    [
+     "b",
+     700,
+     1050
+    ],
+    [
+     "b",
+     1050,
+     1400
+    ],
+    [
+     "b",
+     1400,
+     1750
+    ],
+    [
+     "b",
+     1750,
+     2100
+    ]
+   ],
+   "stats": {
+    "shots": 12
+   }
+  },
+  "story_order": {
+   "left_out": [
+    {
+     "from_s": 70.0,
+     "source": "a",
+     "to_s": 84.0,
+     "why": "no room left in the length asked"
+    },
+    {
+     "from_s": 0.0,
+     "source": "b",
+     "to_s": 14.0,
+     "why": "no room left in the length asked"
+    },
+    {
+     "from_s": 14.0,
+     "source": "b",
+     "to_s": 28.0,
+     "why": "no room left in the length asked"
+    },
+    {
+     "from_s": 28.0,
+     "source": "b",
+     "to_s": 42.0,
+     "why": "no room left in the length asked"
+    },
+    {
+     "from_s": 42.0,
+     "source": "b",
+     "to_s": 56.0,
+     "why": "no room left in the length asked"
+    },
+    {
+     "from_s": 56.0,
+     "source": "b",
+     "to_s": 70.0,
+     "why": "no room left in the length asked"
+    },
+    {
+     "from_s": 70.0,
+     "source": "b",
+     "to_s": 84.0,
+     "why": "no room left in the length asked"
+    }
+   ],
+   "mode": "ORDER",
+   "segments": [
+    [
+     "a",
+     4,
+     79
+    ],
+    [
+     "a",
+     354,
+     429
+    ],
+    [
+     "a",
+     704,
+     779
+    ],
+    [
+     "a",
+     1054,
+     1129
+    ],
+    [
+     "a",
+     1404,
+     1479
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 5,
+    "used_bad": false
+   }
+  }
+ },
+ "10 mixed chronological": {
+  "auto_v54_seed1": {
+   "left_out": [
+    {
+     "from_s": 12.0,
+     "source": "b",
+     "to_s": 24.0,
+     "why": "looks like an earlier shot"
+    }
+   ],
+   "mode": "LONG",
+   "segments": [
+    [
+     "a",
+     250,
+     400
+    ],
+    [
+     "a",
+     755,
+     830
+    ],
+    [
+     "b",
+     5,
+     130
+    ],
+    [
+     "b",
+     605,
+     705
+    ],
+    [
+     "a",
+     5,
+     130
+    ],
+    [
+     "a",
+     405,
+     580
+    ]
+   ],
+   "stats": {
+    "bad": 2,
+    "dup": 1,
+    "shots": 5,
+    "usable_seconds": 54.0,
+    "used_bad": true
+   }
+  },
+  "auto_v54_seed7": {
+   "left_out": [
+    {
+     "from_s": 12.0,
+     "source": "b",
+     "to_s": 24.0,
+     "why": "looks like an earlier shot"
+    }
+   ],
+   "mode": "LONG",
+   "segments": [
+    [
+     "a",
+     250,
+     400
+    ],
+    [
+     "b",
+     605,
+     705
+    ],
+    [
+     "a",
+     5,
+     130
+    ],
+    [
+     "b",
+     5,
+     130
+    ],
+    [
+     "a",
+     405,
+     580
+    ],
+    [
+     "a",
+     755,
+     830
+    ]
+   ],
+   "stats": {
+    "bad": 2,
+    "dup": 1,
+    "shots": 5,
+    "usable_seconds": 54.0,
+    "used_bad": true
+   }
+  },
+  "one_block": {
+   "left_out": [],
+   "mode": "SPLIT",
+   "segments": [
+    [
+     "a",
+     0,
+     250
+    ],
+    [
+     "a",
+     250,
+     400
+    ],
+    [
+     "a",
+     400,
+     750
+    ],
+    [
+     "a",
+     750,
+     975
+    ],
+    [
+     "b",
+     0,
+     300
+    ],
+    [
+     "b",
+     300,
+     600
+    ],
+    [
+     "b",
+     600,
+     850
+    ]
+   ],
+   "stats": {
+    "shots": 7
+   }
+  },
+  "story_order": {
+   "left_out": [],
+   "mode": "ORDER",
+   "segments": [
+    [
+     "a",
+     4,
+     79
+    ],
+    [
+     "a",
+     250,
+     400
+    ],
+    [
+     "a",
+     404,
+     529
+    ],
+    [
+     "a",
+     754,
+     829
+    ],
+    [
+     "b",
+     4,
+     104
+    ],
+    [
+     "b",
+     304,
+     404
+    ],
+    [
+     "b",
+     604,
+     729
+    ]
+   ],
+   "stats": {
+    "bad": 0,
+    "dup": 0,
+    "shots": 7,
+    "used_bad": false
+   }
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "host": "127.0.0.1",
+  "port": 8080,
+  "db": "./newsedit.db",
+  "cache": "./cache",
+  "work": "./work",
+  "output_root": "./out",
+  "dest": "/mnt/playout",
+  "staging": "./staging",
+  "media_roots": [
+    "/mnt/ingest"
+  ],
+  "trusted_proxies": [
+    "127.0.0.1"
+  ],
+  "allowed_origins": [
+    "https://edit.example.org"
+  ],
+  "supabase_url": "https://YOURPROJECT.supabase.co",
+  "supabase_anon_key": "PUBLIC-ANON-KEY",
+  "cached_login_days": 7,
+  "session_hours": 12,
+  "breakglass_user": "admin-local",
+  "breakglass_hash": "output of: python -m newsedit_core auth hash-password",
+  "secure_cookies": "auto",
+  "workers": 1,
+  "smart_render": false,
+  "xdcam_delivery": false,
+  "xdcam_audio_mode": "pcr",
+  "story_names": true,
+  "event_name": "NEWS AUTO",
+  "stage_dir": "/Volumes/EXPORT_STAGE",
+  "qc_watch": false,
+  "timeline_dir": "",
+  "https": false,
+  "cert_dir": "./certs",
+  "behind_proxy": false,
+  "local_open": false,
+  "scan_clips": true,
+  "learning_folder": "",
+  "learning_story": "",
+  "learning_apply": true
+}

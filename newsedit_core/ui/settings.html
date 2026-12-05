@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipPilot - Settings</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="settings.css"></head><body>
+<header>
+  <img src="logo.png" alt="ClipPilot" width="1060" height="480">
+  <div class="ttl">Settings<small>Pick an option on the left. Its setting and what it means appear on the right.</small></div>
+  <nav id="modes" aria-label="Edit type"></nav>
+  <a class="back" href="/">&larr; Back to ClipPilot</a>
+</header>
+
+<section class="flowBar" aria-label="Workflow, start to end">
+  <div class="flowTop"><h2>Workflow <small id="flowCount"></small></h2><button type="button" id="flowReset">Start a new story</button></div>
+  <ol id="flowList"></ol>
+  <p id="flowNext" class="flowNext" role="status"></p>
+</section>
+
+<div class="wrap">
+  <section class="box" aria-label="Options">
+    <h2><span class="grow" id="leftTitle">Options</span><button class="allRec" id="allRec" type="button">Use all recommended</button></h2>
+    <div class="scroll" id="list"></div>
+  </section>
+
+  <section class="box right" aria-label="Setting">
+    <h2><span class="grow">Setting and meaning</span><span id="stat" class="stat"></span></h2>
+    <div class="scroll" id="rightScroll">
+      <div class="det" id="det"></div>
+      <div class="ctl" id="ctl"></div>
+      <p class="msg" id="msg" role="alert"></p>
+      <div class="prev" id="prevBox" hidden>
+        <h4 id="prevTitle">Edited copy and original</h4>
+        <p class="prevNote" id="prevNote"></p>
+        <div class="lanes" id="lanes">
+          <div class="laneRow"><span class="laneName">EDITED<small>top layer</small></span><div class="lane" id="laneEdit"></div></div>
+          <div class="laneRow"><span class="laneName">ORIGINAL<small>layer below, sound muted</small></span><div class="lane" id="laneOrig"></div></div>
+          <div class="playhead" id="playhead"></div>
+        </div>
+        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Move through the edited copy">
+        <p class="readout" id="readout"></p>
+        <ul class="checks" id="checks"></ul>
+        <p class="sentLine" id="sentLine"></p>
+      </div>
+    </div>
+    <div class="acts">
+      <button type="button" id="bPlan">Preview plan</button>
+      <button type="button" id="bEdit">Preview edited copy</button>
+      <button type="button" id="bSend" class="send">Send to timeline</button>
+      <span class="actMsg" id="actMsg" role="status"></span>
+    </div>
+    <details class="out" id="outBox" open>
+      <summary>Command line and job JSON <small>(closes by itself when you preview; click to open)</small></summary>
+      <h4><span class="grow">Command line (run in the ClipPilot folder)</span><button type="button" data-copy="cmd">Copy</button></h4>
+      <pre id="cmd">(complete the required settings)</pre>
+      <h4><span class="grow">Job JSON (POST to /api/auto, or paste into your tool)</span><button type="button" data-copy="json">Copy</button></h4>
+      <pre id="json" class="last">(complete the required settings)</pre>
+    </details>
+  </section>
+</div>
+
+<script src="settings.js"></script></body></html>
