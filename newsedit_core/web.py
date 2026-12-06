@@ -40,6 +40,7 @@ UI_FILES = {"/": ("simple.html", "text/html; charset=utf-8"), "/advanced": ("ind
             "/style.css": ("style.css", "text/css; charset=utf-8"),
             "/settings": ("settings.html", "text/html; charset=utf-8"), "/settings.js": ("settings.js", "text/javascript; charset=utf-8"),
             "/settings.css": ("settings.css", "text/css; charset=utf-8"),
+            "/panes.js": ("panes.js", "text/javascript; charset=utf-8"),
             "/logo.png": ("logo.png", "image/png")}
 COOKIE = "ne_session"
 LOOPBACK = ("127.0.0.1", "localhost", "::1")

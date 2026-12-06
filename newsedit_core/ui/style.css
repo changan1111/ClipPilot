@@ -107,3 +107,50 @@ button#aplansend{background:linear-gradient(90deg,#ff9a3c,#ff5fa2);color:#1c0a10
 .tile.on{background:var(--amber);color:#1c0a10;border-color:transparent}.tile.on small{color:#1c0a10}
 #flowList li.done{background:linear-gradient(90deg,var(--ok),#35d0ff);color:#06140d}
 #flowList li.next{border-color:#ff5fa2;background:rgba(255,95,162,.2);color:#fff}
+
+/* ---- V7.7: two panes on the Automatic cut form ---- */
+main{max-width:1600px}
+form#autoForm.panes{max-width:none}
+#paneWrap{display:grid;grid-template-columns:minmax(300px,430px) 1fr;gap:16px;height:clamp(520px,72vh,840px);margin:6px 0 4px;--oc:#35d0ff}
+.pbox{display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:rgba(27,36,49,.72);box-shadow:0 10px 36px -22px #000}
+.phead{margin:0;padding:12px 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.allrec{border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-size:12px;cursor:pointer;color:#07121a;background:linear-gradient(90deg,#3ddc97,#35d0ff);text-transform:none;letter-spacing:.02em}
+.pscroll{overflow:auto;flex:1;padding:12px}
+.opt2{display:grid;grid-template-columns:6px 1fr auto;gap:12px;align-items:center;padding:10px 12px 10px 0;margin-bottom:8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid transparent;cursor:pointer;overflow:hidden;--oc:#35d0ff}
+.opt2:hover{border-color:var(--oc)}
+.opt2.sel{border-color:var(--oc);background:linear-gradient(90deg,color-mix(in srgb,var(--oc) 24%,transparent),rgba(255,255,255,.05) 75%);box-shadow:0 0 18px -8px var(--oc)}
+.opt2 .bar{align-self:stretch;background:var(--oc);border-radius:0 6px 6px 0}
+.opt2 .nm{font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.opt2 .help{color:var(--dim);font-size:13px;margin-top:2px}
+.opt2 .cur{margin-top:5px;font-size:12px;font-weight:700;color:var(--oc);max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.opt2 .cur.bad{color:#ff6b6b}
+.tag{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+.tag.ok{background:rgba(61,220,151,.16);color:#3ddc97}.tag.bad{background:rgba(255,107,107,.18);color:#ff6b6b}
+.recBtn2{border:1px solid #3ddc97;background:rgba(61,220,151,.12);color:#3ddc97;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.recBtn2:hover{background:#3ddc97;color:#06140d}
+#optRight{--oc:#35d0ff}
+#optHead{padding:16px 20px 12px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,var(--oc) 20%,transparent),transparent 65%)}
+#optHead h4{margin:0;font-size:24px}
+#optHead .tagline{margin:2px 0 0;color:var(--dim)}
+.pdef{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--oc);background:rgba(255,255,255,.05);border-radius:0 10px 10px 0}
+.pdef b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--oc);margin-bottom:3px}
+.pwarn{margin:10px 0 0;padding:8px 12px;border-radius:8px;background:rgba(255,107,107,.15);color:#ffb3b3;font-weight:600}
+#optBody{padding:16px 20px}
+#optBody .opt:not(.sel){display:none}
+#optBody .opt.sel{display:grid;gap:8px;margin:0;max-height:none}
+#optBody .opt.sel[hidden],#optBody #aiv[hidden]{display:none}
+#optBody #aiv{display:contents}
+#optBody label.opt.inline.sel{display:flex;gap:14px;align-items:flex-start;font-weight:600;margin:0}
+#optBody label.opt.inline input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:var(--oc)}
+#optBody input:focus,#optBody textarea:focus,#optBody select:focus{border-color:var(--oc);box-shadow:0 0 0 3px color-mix(in srgb,var(--oc) 25%,transparent);outline:none}
+#optBody fieldset.opt{max-height:none;overflow:visible}
+#optFoot{border-top:1px solid var(--line);padding:10px 20px;background:rgba(0,0,0,.18)}
+.precrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.precrow .t{flex:1;min-width:180px;color:var(--dim);font-size:14px}.precrow .t b{color:#3ddc97}
+@media (max-width:900px){#paneWrap{grid-template-columns:1fr;height:auto}.pscroll{overflow:visible}.pbox{overflow:visible}}
+
+#autoForm.panes #arecBtn{display:none}
+#optBox .recrow{padding:8px 16px;border-bottom:1px solid var(--line);margin:0}
+#optBox .recrow[hidden]{display:none}
+#optBox .recrow .dim{font-size:12px;margin:2px 0 0}
+#autoForm.panes .howto{margin:0 0 6px}
+#paneWrap{scroll-margin-top:150px}

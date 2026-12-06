@@ -10,7 +10,7 @@ CFG=newsedit.network.json
 URL="https://127.0.0.1:8765"
 stop() { echo; read -n 1 -s -r -p "Press any key to close."; exit 1; }
 
-echo "CLIPPILOT 7.6 - one-click install and start"
+echo "CLIPPILOT 7.7 - one-click install and start"
 echo "------------------------------------------------------------"
 
 # 1. Python 3.11+
@@ -62,7 +62,7 @@ if [ ! -f "$CFG" ]; then $PY NewsEditStrong.py init --config "$CFG" --network >/
 if [ -z "$($PY NewsEditStrong.py users list --config "$CFG" | grep -v 'No local')" ]; then
   PW=$($PY -c "import secrets; a='abcdefghjkmnpqrstuvwxyz23456789'; print('-'.join(''.join(secrets.choice(a) for _ in range(4)) for _ in range(3)))")
   $PY NewsEditStrong.py users add editor --role admin --password "$PW" --config "$CFG" >/dev/null || { echo "Could not create the login."; stop; }
-  printf 'CLIPPILOT 7.6 - first login\nUser name: editor\nPassword:  %s\nAddress:   %s\n\nChange the password any time with MANAGE_USERS.command (action: passwd, name: editor).\nIf you changed it, this file is out of date: delete it.\n' "$PW" "$URL" > LOGIN.txt
+  printf 'CLIPPILOT 7.7 - first login\nUser name: editor\nPassword:  %s\nAddress:   %s\n\nChange the password any time with MANAGE_USERS.command (action: passwd, name: editor).\nIf you changed it, this file is out of date: delete it.\n' "$PW" "$URL" > LOGIN.txt
   chmod 600 LOGIN.txt
   NEWLOGIN=1
 fi

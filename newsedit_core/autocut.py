@@ -549,6 +549,7 @@ def keeps_from_items(items, ids: dict[str, str], fr: FrameRate) -> dict[str, lis
         name, _, text = str(item).partition("=")
         name = name.strip()
         if name not in by_name or not text.strip():
-            raise PlanError(f"protect lines look like CLIP=IN-OUT, with CLIP one of: {', '.join(sorted(set(Path(f).stem for f in ids)))}")
+            raise PlanError(f"Protect parts: the line \u201c{str(item).strip()[:80]}\u201d is not in the form CLIP = IN-OUT, with CLIP one of: "
+                            f"{', '.join(sorted(set(Path(f).stem for f in ids)))}. Fix the line or clear the Protect parts box.")
         keeps.setdefault(by_name[name], []).extend(parse_keep_ranges(text, fr))
     return keeps

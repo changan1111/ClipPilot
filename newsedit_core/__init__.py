@@ -37,4 +37,4 @@ __all__ = ["FrameRate", "parse_rate", "ProjectConfig", "probe", "MediaInfo",
            "XDCAMProfile", "to_xdcam", "check_spec", "XDCAMError", "XDCAMResult",
            "export_fcpxml", "export_multicam", "probe_media", "FCPXMLError", "FCPXMLResult"]
 
-__version__ = "7.6.0"
+__version__ = "7.7.0"
